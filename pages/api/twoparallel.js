@@ -1,7 +1,8 @@
 export default async function handler(req, res) {
+  //console.log(req.headers["x-forwarded-proto"] + "://" + req.headers.host);
   let fetchArray = []
-  fetchArray.push(fetch("http://localhost:3000/api/users"));
-  fetchArray.push(fetch("http://localhost:3000/api/employees"));
+  fetchArray.push(fetch(`${req.headers["x-forwarded-proto"] + "://" + req.headers.host}/api/users`));
+  fetchArray.push(fetch(`${req.headers["x-forwarded-proto"] + "://" + req.headers.host}/api/employees`));
 
   const information = []
   const results = await Promise.allSettled(fetchArray);
