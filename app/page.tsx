@@ -11,6 +11,7 @@ export default function Home() {
 
       <Link href="/api/test">todo.json</Link><br />
 
+      <Link href="/frontend/fetch">fetch.tsx</Link><br />
 
     </div>
   );

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 
 export default function Home() {
 
@@ -25,19 +25,19 @@ export default function Home() {
   }
 
   return (
-    <div>
+    <>
       {error && <p>{error}</p>}
 
-      <button onClick={loadTodos}>
-        Load JSON
-      </button>
-
-      {todos.map(todo => (
-        <p key={todo.id}>
-          {todo.id} : {todo.todo} : {todo.completed ? 'Completed' : 'Not Completed'}
-        </p>
-      ))}
-
-    </div>
+      <Suspense fallback={<p>Loading...</p>}>
+        <button onClick={loadTodos}>
+          Load JSON
+        </button>
+        {todos.map(todo => (
+          <p key={todo.id}>
+            {todo.id} : {todo.todo} : {todo.completed ? 'Completed' : 'Not Completed'}
+          </p>
+        ))}
+      </Suspense>
+    </>
   );
 }
